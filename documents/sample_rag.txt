@@ -1,0 +1,80 @@
+Retrieval-Augmented Generation (RAG) Overview
+
+RAG is a technique that enhances large language models by retrieving relevant information from a knowledge base before generating responses. This approach combines the power of LLMs with the accuracy of information retrieval.
+
+How RAG Works:
+
+1. Document Ingestion
+   - Load documents from various sources
+   - Split documents into manageable chunks
+   - Create embeddings for each chunk
+   - Store embeddings in a vector database
+
+2. Query Processing
+   - User submits a query
+   - Convert query to an embedding
+   - Search vector database for similar embeddings
+   - Retrieve top-k most relevant chunks
+
+3. Response Generation
+   - Combine retrieved context with user query
+   - Send to LLM with appropriate prompt
+   - LLM generates response based on provided context
+   - Return response to user
+
+Benefits of RAG:
+
+- Up-to-date Information: Access current data beyond model training cutoff
+- Domain Specificity: Provide specialized knowledge for specific domains
+- Source Attribution: Track which documents informed the response
+- Reduced Hallucinations: Ground responses in actual data
+- Cost Effective: No need to fine-tune models for specific knowledge
+
+RAG vs Fine-tuning:
+
+RAG is better for:
+- Frequently changing information
+- Large knowledge bases
+- Multiple domains
+- Source transparency
+
+Fine-tuning is better for:
+- Changing model behavior or style
+- Teaching new skills
+- Adapting to specific output formats
+- Domain-specific language patterns
+
+Vector Databases for RAG:
+
+Popular options include:
+- ChromaDB: Simple and lightweight
+- Pinecone: Managed cloud service
+- Weaviate: Open-source with rich features
+- Qdrant: High-performance and scalable
+- FAISS: Fast similarity search by Facebook
+
+Best Practices:
+
+1. Chunk Size: Balance between context and relevance (500-1000 tokens typical)
+2. Overlap: Use chunk overlap to preserve context (10-20%)
+3. Metadata: Add metadata for filtering and attribution
+4. Hybrid Search: Combine vector search with keyword search
+5. Re-ranking: Use a re-ranker to improve retrieval quality
+6. Context Window: Don't exceed model's context limit
+7. Prompt Engineering: Design prompts that effectively use retrieved context
+
+Common RAG Challenges:
+
+- Retrieval Quality: Ensuring relevant documents are retrieved
+- Context Length: Managing limited context windows
+- Latency: Balancing speed with retrieval depth
+- Cost: Managing API costs for embeddings and LLM calls
+- Maintenance: Keeping vector store updated
+
+Advanced RAG Techniques:
+
+- Multi-query RAG: Generate multiple queries for better retrieval
+- Hypothetical Document Embeddings (HyDE): Generate hypothetical answers for better matching
+- Self-query: Allow LLM to construct structured queries
+- Parent Document Retrieval: Retrieve smaller chunks but provide larger context
+- Ensemble Retrieval: Combine multiple retrieval methods

@@ -1,0 +1,28 @@
+# FastAPI and server dependencies
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+pydantic==2.10.3
+pydantic-settings==2.6.1
+python-multipart==0.0.20
+
+# LangChain ecosystem
+langchain==0.3.14
+langchain-core
+langchain-community==0.3.13
+langgraph==0.2.60
+
+# Open-source LLM support
+langchain-ollama==0.2.2
+langchain-huggingface==0.1.2
+
+# Vector store and embeddings
+chromadb==0.5.23
+sentence-transformers==3.3.1
+
+# Document loaders
+pypdf==5.1.0
+jq==1.8.0
+
+# Utilities
+python-dotenv==1.0.1
+httpx==0.28.1
